@@ -15,6 +15,10 @@ It expires after 12 Hours.
   "exp":time_to_expire
 }
 ```
+# Middleware
+The middleware verifies and decodes the delievered `JWT`, if the request is not to `/user/login`.    
+If the `JWT` could not be verified, a response with the HTTP-Status `401` and the message `Invalid JWT` is send.
+
 # `/user`
 ## `/user/register`
 Register a new user
