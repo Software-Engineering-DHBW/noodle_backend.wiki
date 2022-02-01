@@ -1,5 +1,20 @@
 In the following article, the API is documented.
 The attribute `role` definies, which User-Role can access the individual interface.
+# `JWT` for Authentication
+To authenticate a user, they must send a `JWT` with each request.    
+To send the `JWT`, the header `Authorization` must be set with the following format: `Bearer <token>`.    
+The `JWT` is signed with a random 64-Byte Token, which will be regenerated at every restart of the server.    
+It expires after 12 Hours.    
+## Payload of the `JWT`
+```
+{
+  "id":user_id,
+  "username":"username",
+  "fullname":"fullname",
+  "role":"student"|"teacher"|"administrator",
+  "exp":time_to_expire
+}
+```
 # `/user`
 ## `/user/register`
 Register a new user
