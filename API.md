@@ -93,3 +93,18 @@ Get all users
 ### Request-Data
 No request data
 ### Response-Data
+An array of the following JSON-Objects
+```
+{
+    "id": 5,
+    "fullname": "fullname",
+    "address": "address",
+    "matriculationNumber": "matriculationNumber",
+    "mail": "mail@mail.de",
+    "userId": {
+        "id": 14,
+        "username": "username",
+        "isTeacher": false|true,
+        "isAdministrator": false|true
+    }
+}
