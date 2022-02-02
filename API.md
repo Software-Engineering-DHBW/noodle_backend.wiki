@@ -20,7 +20,7 @@ The middleware verifies and decodes the delievered `JWT`, if the request is not 
 If the `JWT` could not be verified, a response with the HTTP-Status `401` and the message `Invalid JWT` is send.
 
 # `/user`
-## `/user/register`
+## POST `/user/register`
 Register a new user
 ### Roles
 `administrator`
@@ -41,7 +41,7 @@ It may be noticed, that the `role` will default to `student`, if none of the rol
 **On success** returns the HTTP-Status `200`.    
 **On failure** returns the HTTP-Status `403`.
 
-## `/user/login`
+## POST `/user/login`
 Try to login a user
 ### Roles
 Unauthenticated users
@@ -56,7 +56,7 @@ Unauthenticated users
 **On success** returns the HTTP-Status `200` and a `JWT` for authentication.     
 **On failure** returns the HTTP-Status `403` and the message `Wrong username or password`.
 
-## `/user/delete`
+## POST `/user/delete`
 Deletes a user from the repository
 ### Roles
 `administrator`
@@ -70,7 +70,7 @@ Deletes a user from the repository
 **On success** returns the HTTP-Status `200` and the message `The user has been deleted`.  
 **On failure** returns the HTTP-Status `500` and the message `The user could not be deleted`.
 
-## `/user/changePassword`
+## POST `/user/changePassword`
 Change the password of the given user
 ### Roles
 `student` & `teacher` may only change their own password.
@@ -85,3 +85,11 @@ Change the password of the given user
 ### Response-Data
 **On success** returns the HTTP-Status `200` and the message `The password has been changed`.    
 **On failure** returns the HTTP-Status `500` and the message `Password could not be changed`.
+
+## GET `/user/getAll`
+Get all users
+### Roles
+`administrator`
+### Request-Data
+No request data
+### Response-Data
