@@ -39,5 +39,5 @@ By default, all attributes are not `nullable`.
 |`startTime`|`Date`||
 |`endTime`|`Date`||
 |`assignedModule`|`Module`|Foreign Key from `Module`, OneToOne|
-|`description`|`string`||
+|`description`|`string`|nullable|
 |`room`|`string`||
