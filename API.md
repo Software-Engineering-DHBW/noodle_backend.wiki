@@ -93,7 +93,7 @@ Get all users
 ### Request-Data
 No request data
 ### Response-Data
-An array of the following JSON-Objects
+An **array** of the following JSON-Objects
 ```
 {
     "id": 5,
@@ -108,3 +108,44 @@ An array of the following JSON-Objects
         "isAdministrator": false|true
     }
 }
+```
+
+# `/grades`
+## GET `/grades/:studentId`
+Returns the grades of the student specified in  `:studentId`
+### Roles
+`student` may only see his own grades    
+`administrator` may see the grades of all students
+### Reqeust-Data
+No request data
+### Response-Data
+An **array** with the following JSON-Objects
+```
+{
+    "grade": 3,
+    "weight": 100,
+    "moduleId": {
+        "id": 1,
+        "name": "Test",
+        "description": "Test"
+    }
+}
+```
+## POST `/grades/insert`
+Insert or update a new grade
+### Roles
+`teacher` may insert or update new grades for his module     
+`administrator` may insert or update new grades for every module
+### Request-Data
+```
+{
+    "id":1, // Only needed if updating a existing grade
+    "moduleId":1, 
+    "studentId":1,
+    "grade":1,
+    "weight":100
+}
+```
+### Response-Data
+**On success** returns the HTTP-Status `200` and the message `The grade has been saved`.  
+**On failure** returns the HTTP-Status `500` and the message `The grade has not been saved`.
