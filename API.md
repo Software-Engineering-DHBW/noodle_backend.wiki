@@ -247,4 +247,40 @@ tbd
 No request data
 ### Response
 A **array** with the following JSON-Objects
+```
+{
+    "id": 2,
+    "startTime": "2022-02-02T11:30:19.490Z",
+    "endTime": "2022-02-02T12:30:19.490Z",
+    "description": null,
+    "room": "A13",
+    "assignedModule": {
+        "id": 1,
+        "name": "tset",
+        "description": "Test",
+        "assignedCourse": {
+            "id": 1,
+            "name": "test"
+        }
+    }
+}
+```
 ## POST `/timetable/delete`
+Delete a entry
+### Roles
+`teacher` may delete the entries of their own module    
+`administrator` may delete all entries
+### Reqeust
+```
+{
+    "id":1,
+    "startTime":Date, 
+    "endTime":Date,
+    "assignedModule":1,
+    "description":"description", // can be null
+    "room":"A38"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The entry has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `The entry could not be deleted`.
