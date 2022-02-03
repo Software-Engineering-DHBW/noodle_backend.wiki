@@ -284,3 +284,78 @@ Delete a entry
 ### Response
 **On success** returns the HTTP-Status `200` and the message `The entry has been deleted`.  
 **On failure** returns the HTTP-Status `500` and the message `The entry could not be deleted`.
+
+# `/course`
+## POST `/course/changeCourse`
+Change the name of a course
+### Roles
+`administrator`
+### Request
+```
+{
+    "name":"coursename",
+    "newName":"newCoursename"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The course has been updated`.  
+**On failure** returns the HTTP-Status `500` and the message `Course could not be updated`.
+
+## POST `/course/register`
+Register a new course
+### Roles
+`administrator`
+### Request
+```
+{
+    "name":"coursename",
+    "students":"list of student_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200`.  
+**On failure** returns the HTTP-Status `403`.
+
+## POST `/course/deleteCourse`
+Delete a course
+### Roles
+`administrator`
+### Request
+```
+{
+    "name":"coursename"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The course has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Course could not deleted updated`.
+
+## POST `/course/addStudent`
+Add students to a course
+### Roles
+`administrator`
+### Request
+```
+{
+    "name":"coursename",
+    "students":"list of student_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The students have been added`.  
+**On failure** returns the HTTP-Status `500` and the message `Students could not be added`.
+
+## POST `/course/removeStudent`
+Remove students from a course
+### Roles
+`administrator`
+### Request
+```
+{
+    "name":"coursename",
+    "students":"list of student_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The students have been removed`.  
+**On failure** returns the HTTP-Status `500` and the message `Students could not be removed`.
