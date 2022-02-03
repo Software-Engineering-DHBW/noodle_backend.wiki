@@ -149,3 +149,102 @@ Insert or update a new grade
 ### Response-Data
 **On success** returns the HTTP-Status `200` and the message `The grade has been saved`.  
 **On failure** returns the HTTP-Status `500` and the message `The grade has not been saved`.
+
+## POST `/grades/delete`
+Delete the grade
+### Roles
+`teacher` for their own modules
+`administrator` for every module
+### Request-Data
+```
+{
+    "id":1, // Only needed if updating a existing grade
+    "moduleId":1, 
+    "studentId":1,
+    "grade":1,
+    "weight":100
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The grade has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `The grade could not be deleted`.
+
+# `/timetable`
+## POST `/timetable/insert`
+Insert or update a new entry into the timetable
+### Roles
+`teacher` can insert entries for their module
+`administrator` can insert entries for every module
+### Reqeust
+```
+{
+    "id":1, // Only needed if updating a existing entry
+    "startTime":Date, 
+    "endTime":Date,
+    "assignedModule":1,
+    "description":"description", // can be null
+    "room":"A38"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The entry has been saved`.  
+**On failure** returns the HTTP-Status `500` and the message `The entry could not be saved`.
+
+## GET `/timetable/getPerson`
+Retrieve entries for a person
+### Roles
+`teacher` may get the entries for their modules    
+`student` may get the entries for their assigned course
+### Request
+No request data
+### Response
+A **array** with the following JSON-Objects
+```
+{
+    "id": 2,
+    "startTime": "2022-02-02T11:30:19.490Z",
+    "endTime": "2022-02-02T12:30:19.490Z",
+    "description": null,
+    "room": "A13",
+    "assignedModule": {
+        "id": 1,
+        "name": "tset",
+        "description": "Test",
+        "assignedCourse": {
+            "id": 1,
+            "name": "test"
+        }
+    }
+}
+``` 
+## GET `/timetable/getModule/:moduleId`
+Retrieve entries for a module, specified by `:moduleId`
+### Roles
+tbd
+### Request
+No request data
+### Response
+A **array** with the following JSON-Objects
+```
+{
+    "id": 2,
+    "startTime": "2022-02-02T11:30:19.490Z",
+    "endTime": "2022-02-02T12:30:19.490Z",
+    "description": null,
+    "room": "A13",
+    "assignedModule": {
+        "id": 1,
+        "name": "tset",
+        "description": "Test"
+    }
+}
+```
+## GET `/timetable/getCourse/:courseId`
+Retrieve entries for a module, specified by `:courseId`
+### Roles
+tbd
+### Request
+No request data
+### Response
+A **array** with the following JSON-Objects
+## POST `/timetable/delete`
