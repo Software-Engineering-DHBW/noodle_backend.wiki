@@ -489,3 +489,23 @@ Deletes a teacher from the module
 ### Response
 **On success** returns the HTTP-Status `200` and the message `The Teacher has been deleted`.  
 **On failure** returns the HTTP-Status `500` and the message `Teacher could not be deleted`.
+
+## POST `/module/:moduleId/deleteModule`
+Deletes the module
+### Roles
+`administrator`
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Module has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Module could not be deleted`.
+
+## GET `/module/:moduleId`
+Return the information of a module
+### Roles
+tbd
+### Request
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the Module-Object.  
+**On failure** returns the HTTP-Status `500` and the message `Could not find the module`.
