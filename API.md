@@ -363,6 +363,7 @@ No request data
 **On success** returns the HTTP-Status `200` and a Course-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the course`.
 
+# `/module`
 ## POST `/module/register`
 Register a new module
 ### Roles
