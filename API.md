@@ -286,14 +286,13 @@ Delete a entry
 **On failure** returns the HTTP-Status `500` and the message `The entry could not be deleted`.
 
 # `/course`
-## POST `/course/changeCourse`
+## POST `/course/:courseId/changeCourse`
 Change the name of a course
 ### Roles
 `administrator`
 ### Request
 ```
 {
-    "name":"coursename",
     "newName":"newCoursename"
 }
 ```
@@ -316,28 +315,23 @@ Register a new course
 **On success** returns the HTTP-Status `200`.  
 **On failure** returns the HTTP-Status `403`.
 
-## POST `/course/deleteCourse`
+## POST `/course/:courseId/deleteCourse`
 Delete a course
 ### Roles
 `administrator`
 ### Request
-```
-{
-    "name":"coursename"
-}
-```
+No request data
 ### Response
 **On success** returns the HTTP-Status `200` and the message `The course has been deleted`.  
 **On failure** returns the HTTP-Status `500` and the message `Course could not deleted updated`.
 
-## POST `/course/addStudent`
+## POST `/course/:courseId/addStudent`
 Add students to a course
 ### Roles
 `administrator`
 ### Request
 ```
 {
-    "name":"coursename",
     "students":"list of student_id"
 }
 ```
@@ -345,17 +339,26 @@ Add students to a course
 **On success** returns the HTTP-Status `200` and the message `The students have been added`.  
 **On failure** returns the HTTP-Status `500` and the message `Students could not be added`.
 
-## POST `/course/removeStudent`
+## POST `/course/:courseId/removeStudent`
 Remove students from a course
 ### Roles
 `administrator`
 ### Request
 ```
 {
-    "name":"coursename",
     "students":"list of student_id"
 }
 ```
 ### Response
 **On success** returns the HTTP-Status `200` and the message `The students have been removed`.  
 **On failure** returns the HTTP-Status `500` and the message `Students could not be removed`.
+
+## GET `/course/:courseId
+Return the informations of a course
+### Roles
+tbd
+### Request
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and a Course-Object.
+**On failure** returns the HTTP-Status `500` and the message `Could not find the course`.
