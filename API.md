@@ -339,8 +339,8 @@ Add students to a course
 **On success** returns the HTTP-Status `200` and the message `The students have been added`.  
 **On failure** returns the HTTP-Status `500` and the message `Students could not be added`.
 
-## POST `/course/:courseId/removeStudent`
-Remove students from a course
+## POST `/course/:courseId/deleteStudent`
+Deletes students from a course
 ### Roles
 `administrator`
 ### Request
@@ -350,8 +350,8 @@ Remove students from a course
 }
 ```
 ### Response
-**On success** returns the HTTP-Status `200` and the message `The students have been removed`.  
-**On failure** returns the HTTP-Status `500` and the message `Students could not be removed`.
+**On success** returns the HTTP-Status `200` and the message `The students have been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Students could not be deleted`.
 
 ## GET `/course/:courseId`
 Return the informations of a course
@@ -411,7 +411,7 @@ Adds a submodule to a module
 **On failure** returns the HTTP-Status `500` and the message `Submodule could not be added`.
 
 ## POST `module/:moduleId/deleteSubmodule`
-Removes a submodule of a module
+Deletes a submodule of a module
 ### Roles
 `administrator`
 ### Request
@@ -421,8 +421,8 @@ Removes a submodule of a module
 }
 ```
 ### Response
-**On success** returns the HTTP-Status `200` and the message `The Submodule have been removed`.  
-**On failure** returns the HTTP-Status `500` and the message `Submodule could not bee removed`.
+**On success** returns the HTTP-Status `200` and the message `The Submodule have been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Submodule could not bee deleted`.
 
 ## POST `/module/:moduleId/changeDescription`
 Changes the description of a module
@@ -437,3 +437,55 @@ Changes the description of a module
 ### Response
 **On success** returns the HTTP-Status `200` and the message `The Description has been changed`.  
 **On failure** returns the HTTP-Status `500` and the message `Description could not be changed`.
+
+## POST `/module/:moduleId/deleteCourse`
+Deletes the course from the module
+### Roles
+`administrator`
+### Request
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Course has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Course could not be deleted`.
+
+## POST `/module/:moduleId/addCourse`
+Add a course to the module
+### Roles
+`administrator`
+### Request
+```
+{
+    "course": "course_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Course has been added`.  
+**On failure** returns the HTTP-Status `500` and the message `Course could not be added`.
+
+## POST `/module/:moduleId/addTeacher`
+Add a teacher to the module
+### Roles
+`administrator`
+### Request
+```
+{
+    "teacher": "list of teacher_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Teacher has been added`.  
+**On failure** returns the HTTP-Status `500` and the message `Teacher could not be added`.
+
+## POST `/module/:moduleId/deleteTeacher`
+Deletes a teacher from the module
+### Roles
+`administrator`
+### Request
+```
+{
+    "teacher": "list of teacher_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Teacher has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Teacher could not be deleted`.
