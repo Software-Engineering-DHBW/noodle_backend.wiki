@@ -353,7 +353,7 @@ Remove students from a course
 **On success** returns the HTTP-Status `200` and the message `The students have been removed`.  
 **On failure** returns the HTTP-Status `500` and the message `Students could not be removed`.
 
-## GET `/course/:courseId
+## GET `/course/:courseId`
 Return the informations of a course
 ### Roles
 tbd
@@ -362,3 +362,21 @@ No request data
 ### Response
 **On success** returns the HTTP-Status `200` and a Course-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the course`.
+
+## POST `/module/register`
+Register a new module
+### Roles
+`administrator`
+### Request
+```
+{
+    "name": "modulename",
+    "description": "description",
+    "assignedTeacher": "list of teacher_id",
+    "assignedCourse": "course_id",
+    "submodule": "list of submodule_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200`.  
+**On failure** returns the HTTP-Status `403`.
