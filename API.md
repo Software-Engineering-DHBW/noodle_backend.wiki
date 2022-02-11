@@ -360,5 +360,5 @@ tbd
 ### Request
 No request data
 ### Response
-**On success** returns the HTTP-Status `200` and a Course-Object.
+**On success** returns the HTTP-Status `200` and a Course-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the course`.
