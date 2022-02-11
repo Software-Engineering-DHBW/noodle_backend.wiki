@@ -380,3 +380,59 @@ Register a new module
 ### Response
 **On success** returns the HTTP-Status `200`.  
 **On failure** returns the HTTP-Status `403`.
+
+## POST `/module/:moduleId/changeName`
+Changes the name of a module
+### Roles
+`administrator`
+### Request
+```
+{
+    "name": "newname"
+}
+```
+### Respone
+**On success** returns the HTTP-Status `200` and the message `The Name has been changed`.  
+**On failure** returns the HTTP-Status `500` and the message `Name could not be changed`.
+
+## Post `/module/:moduleId/addSubmodule`
+Adds a submodule to a module
+### Roles
+`administrator`
+### Request
+```
+{
+    "submodule": "List of submodule_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Submodule have been added`.  
+**On failure** returns the HTTP-Status `500` and the message `Submodule could not be added`.
+
+## POST `module/:moduleId/deleteSubmodule`
+Removes a submodule of a module
+### Roles
+`administrator`
+### Request
+```
+{
+    "submodule": "List of submodule_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Submodule have been removed`.  
+**On failure** returns the HTTP-Status `500` and the message `Submodule could not bee removed`.
+
+## POST `/module/:moduleId/changeDescription`
+Changes the description of a module
+### Roles
+`administrator`
+### Request
+```
+{
+    "description": "new description"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `The Description has been changed`.  
+**On failure** returns the HTTP-Status `500` and the message `Description could not be changed`.
