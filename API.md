@@ -131,6 +131,30 @@ An **array** with the following JSON-Objects
     }
 }
 ```
+## GET `/grades/module/:moduleId`
+Returns the grades of the module specified in  `:moduleId`
+### Roles
+`teacher` may only see the grades of his own modules   
+`administrator` may see the grades of all modules
+### Reqeust-Data
+No request data
+### Response-Data
+An **array** with the following JSON-Objects
+```
+{
+    "id": 1
+    "grade": 3,
+    "weight": 100,
+    "studentId": {
+        "id": 1,
+        "username": "student"
+    },
+    "studentDetails": {
+        "fullname": "fullname",
+        "matriculationNumber": "matriculationNumber"
+    }
+}
+```
 ## POST `/grades/insert`
 Insert or update a new grade
 ### Roles
