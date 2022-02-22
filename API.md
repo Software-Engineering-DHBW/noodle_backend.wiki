@@ -39,7 +39,7 @@ Register a new user
 It may be noticed, that the `role` will default to `student`, if none of the role listed above is used.
 ### Response-Data
 **On success** returns the HTTP-Status `200`.    
-**On failure** returns the HTTP-Status `403`.
+**On failure** returns the HTTP-Status `500`.
 
 ## POST `/user/login`
 Try to login a user
