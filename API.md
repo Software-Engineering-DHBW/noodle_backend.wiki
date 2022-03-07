@@ -558,7 +558,7 @@ Registers a new ModuleItem for the Module
 **On success** returns the HTTP-Status `200`.  
 **On failure** returns the HTTP-Status `403`.
 
-## GET`/module/:moduleId/:moduleItemId`
+## GET `/module/:moduleId/:moduleItemId`
 Return the information of a moduleitem
 ### Roles
 tbd
@@ -568,7 +568,7 @@ No request data
 **On success** returns the HTTP-Status `200` and the moduleitem.  
 **On failure** returns the HTTP-Status `500` and the message `ModuleItem could not be found`.
 
-## GET`/module/:moduleId/selectModuleItems`
+## GET `/module/:moduleId/selectModuleItems`
 Return the informations of all moduleitems
 ### Roles
 tbd
