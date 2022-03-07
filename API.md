@@ -533,3 +533,117 @@ No request data
 ### Response
 **On success** returns the HTTP-Status `200` and the Module-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the module`.
+
+# `/moduleItem`
+## POST `/module/:moduleId/addModuleItem`
+Registers a new ModuleItem for the Module
+### Roles
+`administrator`
+### Requst
+```
+{
+    "content": "content",
+    "webLink": "webLink",
+    "hasFileUpload": boolean,
+    "downloadableFile": {
+        "owner": "user_id",
+        "name": "name",
+        "path": "path"
+    },
+    "isVisible": "boolean",
+    "dueDate": "dueDate"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200`.  
+**On failure** returns the HTTP-Status `403`.
+
+## GET`/module/:moduleId/:moduleItemId`
+Return the information of a moduleitem
+### Roles
+tbd
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the moduleitem.  
+**On failure** returns the HTTP-Status `500` and the message `ModuleItem could not be found`.
+
+## GET`/module/:moduleId/selectModuleItems`
+Return the informations of all moduleitems
+### Roles
+tbd
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the moduleitems.  
+**On failure** returns the HTTP-Status `500` and the message `No ModuleItems found for Module`.
+
+## POST `/module/:moduleId/:moduleItemId/changeModuleItem`
+Changes a moduleitem
+### Roles
+`teacher` may only change their own moduleitems, `administrator` may change every moduleitem
+### Requst
+```
+{
+    "content": "content",
+    "webLink": "webLink",
+    "hasFileUpload": boolean,
+    "isVisible": boolean,
+    "dueDate": "dueDate"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `ModuleItem has been changed`.  
+**On failure** returns the HTTP-Status `500` and the message `ModuleItem could not be changed`.
+
+## POST `/module/:moduleId/:moduleItemId/deleteModuleItem`
+Deletes a moduleitem
+### Roles
+`teacher` may only delete their own moduleitems, `administrator` may delete every moduleitem
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `The ModuleItem has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `ModuleItem could not be deleted`.
+
+## POST `/module/:moduleId/deleteAllModuleItems`
+Deletes all moduleitems of a module
+### Roles
+`teacher` may only delete their own moduleitems, `administrator` may delete every moduleitem
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `The ModuleItems have been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `ModuleItems could not be deleted`.
+
+## POST `/module/:moduleId/:moduleItemId/addDownloadFile`
+Registers a downloadable file for a moduleitem
+### Roles
+`teacher` may only add to their own moduleitems, `administrator` may add every moduleitem
+### Requst
+```
+{
+    "owner": "user_id",
+    "name": "name",
+    "path": "path"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `Added new File to ModuleItem`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not add File to ModuleItem`.
+
+## POST `/module/:moduleId/:moduleItemId/addDownloadFile`
+Registers a downloadable file for a moduleitem
+### Roles
+`teacher` may only add to their own moduleitems, `administrator` may add every moduleitem
+### Requst
+```
+{
+    "owner": "user_id",
+    "name": "name",
+    "path": "path"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `Added new File to ModuleItem`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not add File to ModuleItem`.
