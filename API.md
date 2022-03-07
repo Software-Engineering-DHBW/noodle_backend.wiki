@@ -632,10 +632,20 @@ Registers a downloadable file for a moduleitem
 **On success** returns the HTTP-Status `200` and the message `Added new File to ModuleItem`.  
 **On failure** returns the HTTP-Status `500` and the message `Could not add File to ModuleItem`.
 
-## POST `/module/:moduleId/:moduleItemId/addDownloadFile`
-Registers a downloadable file for a moduleitem
+## POST `/module/:moduleId/:moduleItemId/deleteFile`
+Deletes the downloadable file from a moduleitem
 ### Roles
 `teacher` may only add to their own moduleitems, `administrator` may add every moduleitem
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `Deleted File`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not delete File`.
+
+## POST `/module/:moduleId/:moduleItemId/uploadFile`
+Registers a uploaded file for a moduleitem if allowed
+### Roles
+No permission restrictions
 ### Requst
 ```
 {
@@ -645,5 +655,29 @@ Registers a downloadable file for a moduleitem
 }
 ```
 ### Response
-**On success** returns the HTTP-Status `200` and the message `Added new File to ModuleItem`.  
-**On failure** returns the HTTP-Status `500` and the message `Could not add File to ModuleItem`.
+**On success** returns the HTTP-Status `200` and the message `File has been uploaded`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not upload File`.
+
+## POST `/module/:moduleId/:moduleItemId/deleteUploadedFile`
+Deletes a uploaded file from a moduleitem
+### Roles
+`student` & `teacher` may delete their own file, `administrator` may delete all files
+### Requst
+```
+{
+    "fileId": "file_id"
+}
+```
+### Response
+**On success** returns the HTTP-Status `200` and the message `File has been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not delete file`.
+
+## POST `/module/:moduleId/:moduleItemId/deleteAllUploadedFiles`
+Deletes all uploaded file from a moduleitem
+### Roles
+`teacher` may delete files from their own moduleitems, `administrator` may delete all files
+### Requst
+No request data
+### Response
+**On success** returns the HTTP-Status `200` and the message `Files have been deleted`.  
+**On failure** returns the HTTP-Status `500` and the message `Could not delete files`.
