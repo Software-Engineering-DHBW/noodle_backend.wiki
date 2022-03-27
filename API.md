@@ -395,6 +395,35 @@ No request data
 **On success** returns the HTTP-Status `200` and a Course-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the course`.
 
+## GET `/course/getAll`
+Return all course, with their assigned students and their assigned modules
+### Roles
+`administrator` may see all courses
+### Request
+No request data
+###
+**On success** return the HTTP-Status `200` and a array of the following objects
+```
+    {
+        "id": 1,
+        "name": "course",
+        "students": [
+            {
+                "id": 4,
+                "userDetail": {
+                    "fullname": "student"
+                }
+            }
+        ],
+        "assignedModules": [
+            {
+                "id": 1,
+                "name": "module"
+            }
+        ]
+    }
+```
+
 # `/module`
 ## POST `/module/register`
 Register a new module
