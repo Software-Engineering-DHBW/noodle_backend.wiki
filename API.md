@@ -105,7 +105,11 @@ An **array** of the following JSON-Objects
         "id": 14,
         "username": "username",
         "isTeacher": false|true,
-        "isAdministrator": false|true
+        "isAdministrator": false|true,
+        "course": {
+             "id": 1,
+             "name": "course"
+        } //null if the person isn't assigned to a course
     }
 }
 ```
