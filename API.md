@@ -12,7 +12,11 @@ It expires after 12 Hours.
   "username":"username",
   "fullname":"fullname",
   "role":"student"|"teacher"|"administrator",
-  "exp":time_to_expire
+  "exp":time_to_expire,
+  "course": {
+      "id": 1,
+      "name": "course"
+   } //null if the person isn't assigned to a course
 }
 ```
 # Middleware
