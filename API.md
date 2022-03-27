@@ -347,7 +347,7 @@ Register a new course
 **On success** returns the HTTP-Status `200`.  
 **On failure** returns the HTTP-Status `403`.
 
-## POST `/course/:courseId/deleteCourse`
+## POST `/course/:courseId/delete`
 Delete a course
 ### Roles
 `administrator`
