@@ -571,6 +571,23 @@ No request data
 **On success** returns the HTTP-Status `200` and the Module-Object.  
 **On failure** returns the HTTP-Status `500` and the message `Could not find the module`.
 
+## Get `/module/getModules`
+Return all modules of the specific module
+### Roles
+`students` and `teacher` can get all their assigned modules
+### Request
+No request data
+### Response 
+**On success** returns the HTTP-Status `200` and a array of the following objects
+```
+    {
+        "id": 1,
+        "name": "module",
+        "description": "module"
+    }
+```
+**On failure** returns the HTTP-Status `500` and the message `Could not retrieve modules`.
+
 # `/moduleItem`
 ## POST `/module/:moduleId/addModuleItem`
 Registers a new ModuleItem for the Module
