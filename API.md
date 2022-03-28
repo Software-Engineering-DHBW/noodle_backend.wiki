@@ -612,7 +612,7 @@ Registers a new ModuleItem for the Module
 **On success** returns the HTTP-Status `200`.  
 **On failure** returns the HTTP-Status `403`.
 
-## GET `/module/:moduleId/:moduleItemId`
+## GET `/module/:moduleId/:moduleItemId/select`
 Return the information of a moduleitem
 ### Roles
 tbd
